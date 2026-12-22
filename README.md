@@ -10,7 +10,7 @@
 
 ## 📸 Screenshots
 
-![Dashboard Preview](./screenshots/dashboard.png)
+![Dashboard Preview](./docs/screenshots/dashboard.png)
 
 ---
 
@@ -60,20 +60,20 @@ cd Vault-finance-app
 ### 2. Database Configuration
 
 1. Open your MySQL client.
-2. Run the SQL commands found in `database.sql` to create the database and tables:
+2. Run the SQL commands found in `backend/src/database/schema.sql` to create the database and tables:
 
 ```bash
-mysql -u root -p < database.sql
+mysql -u root -p < backend/src/database/schema.sql
 ```
 
 ---
 
 ### 3. Backend Setup
 
-1. Navigate to the root folder (if you're not already there):
+1. Navigate to the backend folder:
 
 ```bash
-cd Vault-finance-app
+cd backend
 ```
 
 2. Create a `.env` file based on the example:
@@ -96,7 +96,7 @@ PORT=5000
 
 ```bash
 npm install
-node server.js
+node src/server.js
 ```
 
 The backend will be running at `http://localhost:5000`.
@@ -108,7 +108,7 @@ The backend will be running at `http://localhost:5000`.
 1. Navigate to the frontend folder:
 
 ```bash
-cd frontend
+cd ../frontend
 ```
 
 2. Install dependencies and start the dev server:
@@ -126,16 +126,28 @@ The frontend will be running at `http://localhost:5173`.
 
 ```
 Vault-finance-app/
-├── frontend/          # React.js frontend
+├── backend/                  # Express.js API
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── App.jsx
+│   │   ├── categories/       # Category routes
+│   │   ├── transactions/     # Transaction routes
+│   │   ├── budgets/          # Budget routes
+│   │   ├── database/         # MySQL connection & schema.sql
+│   │   └── server.js         # Entry point
+│   ├── .env.example          # Environment variable template
 │   └── package.json
-├── database.sql       # SQL schema & seed data
-├── server.js          # Express.js entry point
-├── .env.example       # Environment variable template
-├── package.json
+├── frontend/                 # React.js frontend
+│   ├── src/
+│   │   ├── app/              # App shell, sidebar & global styles
+│   │   ├── dashboard/        # Balance overview
+│   │   ├── transactions/     # Add & history views
+│   │   ├── analytics/        # Charts
+│   │   ├── budgets/          # Budget limits & tracking
+│   │   ├── insights/         # AI insights
+│   │   ├── shared/           # Icons & formatting
+│   │   └── main.jsx
+│   └── package.json
+├── docs/screenshots/
+├── LICENSE
 └── README.md
 ```
 
